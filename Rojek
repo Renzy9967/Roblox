@@ -8,7 +8,9 @@ local Airflow = loadstring(game:HttpGet("https://raw.githubusercontent.com/boblo
 getgenv().__Airflow = Airflow
 
 local player = Players.LocalPlayer
-local client = player.StarterPlayerScripts.RojekClient
+local client = player.PlayerScripts:WaitForChild("RojekClient")
+
+local characterModel = player.Character or player.CharacterAdded:Wait()
 
 local env = {
   states = {
@@ -28,7 +30,8 @@ local env = {
       name = "",
       cash = 0,
       isgolden = false,
-      position = vector3.new(0,0,0),
+      position = Vector3.new(0, 0, 0),
+    }, -- Ditutup dengan benar di sini
     vehicle = {
       status = "None",
       current_type = "Motorcycle",
@@ -43,8 +46,8 @@ local env = {
     },
     character = {
       status = "Idle",
-      model = player.Character or player.CharacterAdded:Wait(),
-      last_pos = model.PrimaryPart.Position,
+      model = characterModel,
+      last_pos = characterModel and characterModel.PrimaryPart and characterModel.PrimaryPart.Position or Vector3.new(0, 0, 0),
     },
     phone = {
       status = "Closed",
@@ -83,7 +86,7 @@ env.window = Window
 getgenv().client_env = env
 
 local Farm_Tab = Window:CreateTab({Name = "Farm", Icon = "farm"})
-local Rewards_Tab = Window:CreateTab({Name = "Rewards", Icon = "gift")
+local Rewards_Tab = Window:CreateTab({Name = "Rewards", Icon = "gift"}) -- Ditambahkan kurung tutup yang kurang
 local Vehicle_Tab = Window:CreateTab({Name = "Vehicle", Icon = "car"})
 local Rorex_Tab = Window:CreateTab({Name = "Rorex", Icon = "trending-up"})
 local Teleport_Tab = Window:CreateTab({Name = "Teleport", Icon = "map-pin"})
