@@ -1,0 +1,82 @@
+print("V1")
+local Players = game:GetService("Players")
+local RS = game:GetService("ReplicatedStorage")
+local CS = game:GetService("CollectionService")
+
+local Airflow = loadstring(game:HttpGet("https://raw.githubusercontent.com/bobloscript/Robly_Airflow/refs/heads/main/Source.luau"))()
+getgenv().__Airflow = Airflow
+
+local player = Players.LocalPlayer
+local client = player.StarterPlayerScripts.RojekClient
+
+local env = {
+  states = {
+    auto_farm = {
+      settings = {
+        farm_type = "Rojek",
+      },
+      status = "None",
+      toggle = false,
+    },
+    customer_order = {
+      settings = {
+        golden_only = false,
+        min_cash = 0,
+        max_cash = 9e9,
+      },
+      name = "",
+      cash = 0,
+      isgolden = false,
+      position = vector3.new(0,0,0),
+    vehicle = {
+      status = "None",
+      current_type = "Motorcycle",
+      model = nil,
+    },
+    rewards = {
+      status = "Updating",
+      auto_toggles = {
+        claim = false,
+        parcel = false,
+      },
+    },
+    character = {
+      status = "Idle",
+      model = player.Character or player.CharacterAdded:Wait(),
+      last_pos = model.PrimaryPart.Position,
+    },
+    phone = {
+      status = "Closed",
+      auto_toggles = {
+        order = false,
+      },
+    },
+  },
+  redeem_codes = {"OJOLSUKSES"},
+  
+}
+
+local Window = Airflow:CreateWindow({
+	Name = "Blizzard Hub",
+	LoadingSubtitle = "Foresters",
+	Icon = "rbxassetid://74093118428711",
+	ToggleUIKeybind = "RightShift",
+	Backdrop = {Weather = "None", Tint = 0.45},
+	AdaptiveSize = false,
+	UIScale = 1,
+	Density = "Default",
+	Size = UDim2.fromOffset(700, 430),
+	ConfigurationSaving = {Enabled = true, FolderName = "ForestersHub"},
+})
+env.window = Window
+getgenv().client_env = env
+
+local Farm_Tab = Window:CreateTab({Name = "Farm", Icon = "farm"})
+local Rewards_Tab = Window:CreateTab({Name = "Rewards", Icon = "gift")
+local Vehicle_Tab = Window:CreateTab({Name = "Vehicle", Icon = "car"})
+local Rorex_Tab = Window:CreateTab({Name = "Rorex", Icon = "trending-up"})
+local Teleport_Tab = Window:CreateTab({Name = "Teleport", Icon = "map-pin"})
+local Misc_Tab = Window:CreateTab({Name = "Misc", Icon = "misc"})
+local Visual_Tab = Window:CreateTab({Name = "Visual", Icon = "eye"})
+local Panic_Tab = Window:CreateTab({Name = "Panic", Icon = "shield-alert"})
+local Settings_Tab = Window:CreateTab({Name = "Settings", Icon = "settings"})
