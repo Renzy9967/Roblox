@@ -1,7 +1,8 @@
 print("V1")
 local Players = game:GetService("Players")
-local RS = game:GetService("ReplicatedStorage")
-local CS = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CollectionService = game:GetService("CollectionService")
+local RunService = game:GetService("RunService")
 
 local Airflow = loadstring(game:HttpGet("https://raw.githubusercontent.com/bobloscript/Robly_Airflow/refs/heads/main/Source.luau"))()
 getgenv().__Airflow = Airflow
@@ -53,20 +54,30 @@ local env = {
     },
   },
   redeem_codes = {"OJOLSUKSES"},
-  
+  controllers = {},
 }
 
 local Window = Airflow:CreateWindow({
-	Name = "Blizzard Hub",
-	LoadingSubtitle = "Foresters",
+	Name = "Simulator Rojek",
+	LoadingSubtitle = "Renzy Hub",
 	Icon = "rbxassetid://74093118428711",
 	ToggleUIKeybind = "RightShift",
-	Backdrop = {Weather = "None", Tint = 0.45},
-	AdaptiveSize = false,
+	Backdrop = {Weather = "Snow", Tint = 0.45},
+	AdaptiveSize = true,
+    KeepOnScreen = true,
 	UIScale = 1,
+    MaxNotifications = 1,
 	Density = "Default",
 	Size = UDim2.fromOffset(700, 430),
-	ConfigurationSaving = {Enabled = true, FolderName = "ForestersHub"},
+	ConfigurationSaving = {Enabled = true, FolderName = "RenzyHubRojek"},
+    Disclaimer = {
+        Title = "Before you start",
+        Text = "Use at your own risk. We are not responsible for bans.",
+        Id = "risk-v1",
+        RememberText = "Don't show again",
+    },
+    Profile = true,
+    Search = true,
 })
 env.window = Window
 getgenv().client_env = env
@@ -80,3 +91,11 @@ local Misc_Tab = Window:CreateTab({Name = "Misc", Icon = "misc"})
 local Visual_Tab = Window:CreateTab({Name = "Visual", Icon = "eye"})
 local Panic_Tab = Window:CreateTab({Name = "Panic", Icon = "shield-alert"})
 local Settings_Tab = Window:CreateTab({Name = "Settings", Icon = "settings"})
+
+for _, module in pairs(client:GetChildren()) do
+  if module:IsA("ModuleScript") then
+    env.controllers[module.Name] = require(module)
+  end
+end
+
+print(table.unpack(getgenv().client_env.controllers))
